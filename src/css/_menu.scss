@@ -1,0 +1,55 @@
+@use 'colors' as c;
+
+
+
+.menu{
+    display:flex;
+    &.ori_R{
+        flex-direction:row;
+
+    }
+     &.ori_C{
+        flex-direction:column;
+        
+    }
+}
+
+$nav_main_radius:.25rem;
+$nav_main_layer_thickness:.0625rem;
+@function onion_radius_calc($base_radius, $thickness, $level) {
+    $radius: $base_radius - ($level * $thickness);
+    @return $radius;
+}
+
+.nav_main{
+    .menu{
+        border-radius: onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 0);
+        
+        box-shadow:0 0 .125rem c.$c_main_base_lt_xxx;
+        padding:$nav_main_layer_thickness;
+        background:c.$c_gray_base_dk_xxx;
+        .menuItem{
+            padding:$nav_main_layer_thickness;
+            background:c.$c_gray_base_dk_xx;
+            border-radius: onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 1);
+            // &:first-child{
+            //     border-radius: onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 1) 0 0 onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 1);
+            //     > .btn{
+            //         border-radius:onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 2);
+            //     }
+            // }
+            // &:last-child{
+                
+            //     border-radius: 0 onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 1) onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 1) 0;
+            //     > .btn{
+            //         border-radius:onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 2);
+            //     }
+            // }
+            > .btn{
+                border-radius:onion_radius_calc($nav_main_radius,$nav_main_layer_thickness, 2);
+                border:none;
+               // background:c.$c_gray_base_dk_xx;
+            }
+        }
+    }
+}

@@ -1,0 +1,86 @@
+@use 'typography' as t;
+@use 'colors' as c;
+@use 'sass:color';
+@use 'sass:math';
+
+$c_btn_base_contrat:2.5%;
+$c_btn_base:hsl(220, 40%, 20%);
+//$c_base:hsl(220, 0%, 80%);
+//$c_base:hsl(220, 0%, 50%);
+$c_btn_base_lt:color.adjust($c_btn_base, $lightness: $c_btn_base_contrat);
+$c_btn_base_lt_x:color.adjust($c_btn_base_lt, $lightness: $c_btn_base_contrat);
+$c_btn_base_lt_xx:color.adjust($c_btn_base_lt_x, $lightness: $c_btn_base_contrat);
+$c_btn_base_lt_xxx:color.adjust($c_btn_base_lt_xx, $lightness: $c_btn_base_contrat);
+
+$c_btn_base_dk:color.adjust($c_btn_base, $lightness: -$c_btn_base_contrat);
+$c_btn_base_dk_x:color.adjust($c_btn_base_dk, $lightness: -$c_btn_base_contrat);
+$c_btn_base_dk_xx:color.adjust($c_btn_base_dk_x, $lightness: -$c_btn_base_contrat);
+$c_btn_base_dk_xxx:color.adjust($c_btn_base_dk_xx, $lightness: -$c_btn_base_contrat);
+
+$c_btn_text:hsl(30, 10%, 75%);
+
+.btn{
+    color:$c_btn_text;
+    background-color: $c_btn_base;
+    display:flex;
+    flex-direction:row;
+    text-decoration: none;
+    padding:.5rem 1rem;
+    border: 1px solid $c_btn_base_dk_xxx;
+    border-radius:.25rem;
+    &.ori_R{
+        flex-direction:row;
+        align-items:center;
+        > *{ display:block;}
+        i,
+        .icon{
+            flex:0 0 auto;
+            font-size:1.25em;
+            + *{
+                margin-left:.5rem;
+                margin-top:0rem;
+            }
+        }
+        .label{
+            font-size:.75rem;
+            flex:0 0 auto;
+        }
+    }
+    &.ori_C{
+        flex-direction:column;
+        > *{ display:block;}
+        i,
+        .icon{
+            flex:0 0 auto;
+            font-size:2em;
+            + *{
+                margin-left:0;
+                margin-top:.5rem;
+            }
+        }
+        .label{
+            font-size:.75rem;
+            flex:0 0 auto;
+        }
+    }
+
+
+
+    > *{
+        align-items:center;
+    }
+    i,
+    .icon{
+        flex:0 0 auto;
+        font-size:1.5em;
+        + *{
+            margin-left:.75rem;
+        }
+    }
+    .label{
+        
+        flex:0 0 auto;
+    }
+    
+}
+

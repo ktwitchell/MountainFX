@@ -1,0 +1,29 @@
+@use 'colors' as c;
+@use 'sass:color';
+@use 'sass:math';
+@use 'layout' as l;
+
+$col_P: 3rem;
+$col_M: 1.5rem;
+
+.cols{
+    padding:$col_P;
+    display:flex;
+    gap:3rem;
+
+    > .col{
+       
+        flex:1 1 auto;
+    }
+    &.cols_1_3{
+        display:flex;
+        gap:$col_P;
+        > .col:nth-child(1){
+           
+           flex: 0 0 auto;
+            
+        }
+        > .col:nth-child(2){
+        }
+    }
+}

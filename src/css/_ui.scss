@@ -1,0 +1,12 @@
+@use "typography" as typo;
+
+
+body{
+    font-size:16px;
+    font-family: typo.$font-stack-site;
+    font-weight:400;
+    font-style:normal;
+}
+
+
+

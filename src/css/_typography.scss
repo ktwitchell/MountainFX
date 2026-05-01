@@ -1,0 +1,18 @@
+// Typekit Configuration
+@import url("https://use.typekit.net/jaa3hri.css");
+$font-stack-pedal: 'geom-graphic', sans-serif;
+
+// Google Fonts Configuration
+@import url('https://fonts.googleapis.com/css2?family=Cousine:ital,wght@0,400;0,700;1,400;1,700&family=Lexend:wght@100..900&display=swap');
+$font-stack-site: 'Lexend', sans-serif;
+
+// Font Awesome Configuration
+//The following <script> needs to be included in index.html
+//<script src="https://kit.fontawesome.com/1a02ab3070.js" crossorigin="anonymous"></script>
+$font-stack-fa: 'Font Awesome 7 Free';
+
+.font_mono{
+font-family: "Cousine", monospace;
+  font-weight: 700;
+  font-style: normal;
+}

@@ -1,0 +1,341 @@
+@use 'sass:math';
+@use 'typography' as typo;
+@use 'colors' as c;
+
+@function mm-to-px($mm) {
+    $px: $mm * math.div(96, 25.4);
+    @return math.ceil($px) *1px;
+}
+
+$edge-width: 1px;
+$knob-diameter: mm-to-px(15);
+$outer-knob-diameter: mm-to-px(18);
+$ctrl-radius-top: math.div($outer-knob-diameter + $edge-width * 2, 2);
+$indicator-length: math.div($knob-diameter, 2);
+$indicator-width: mm-to-px(1);
+
+$switch-diameter: mm-to-px(12);
+$outer-switch-diameter: mm-to-px(14);
+
+// Raw Values in mm for reference
+$pedal-radius-mm: 8;
+$ctrl-width-mm: 18;
+$ctrl-height-mm: 24;
+$ctrl-gap-mm: 4;
+$ctrl-champer-mm: .5;
+$ctrl_label-radius: 2;
+$knob-diameter-mm: 15;
+$knob-ring-diameter-mm: 18;
+$switch-diameter-mm: 9.238;
+$switch-ring-diameter-mm: 12;
+
+$pedal-radius: mm-to-px($pedal-radius-mm);
+$ctrl-width: mm-to-px($ctrl-width-mm);
+$ctrl-height: mm-to-px($ctrl-height-mm);
+$ctrl-gap: mm-to-px($ctrl-gap-mm);
+$ctrl-champer: mm-to-px($ctrl-champer-mm);
+$ctrl_label-radius: mm-to-px($ctrl_label-radius);
+$knob-diameter: mm-to-px($knob-diameter-mm);
+$knob-ring-diameter: mm-to-px($knob-ring-diameter-mm);
+$switch-diameter: mm-to-px($switch-diameter-mm);
+$switch-ring-diameter: mm-to-px($switch-ring-diameter-mm);
+
+@mixin ctrl-edge() {
+    box-shadow: 0 0 $ctrl-champer c.$base_light, inset 0 0 calc($edge-width * 2) c.$black;
+    border: $edge-width solid c.$black;
+}
+
+
+
+.ctrlsList{
+    
+   
+    // background:c.$base_dark_x;
+    // padding:1px;
+    
+    
+    overflow:hidden;
+    > .item{
+        display:grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap:2rem;
+        row-gap:.5rem;
+        //background:linear-gradient(to bottom, c.$base 0%, c.$base_dark 100%);
+        padding:1.5rem;
+        align-items: start;
+
+        > .view{
+            grid-row: span 2;
+            grid-column: 1;
+        }
+        > .title{
+            grid-row: 1;
+            grid-column: 2;
+            font-weight:600;
+
+        }
+        > .description{
+            grid-row:2;
+            grid-column: 2;
+
+            font-size:.75rem;
+            line-height:1.25;
+            
+
+        }
+    }
+    > .item + .item {
+           
+           
+        //  border-top:1px solid c.$base_dark_x;
+        border-top:1px solid c.$c_section_base_dk_xx;
+    }
+}
+
+
+.pedal-type-empire {
+    >.pedal-icon {
+        color: c.$secondary;
+    }
+}
+
+.pedal-type-backbreaker {
+    >.pedal-icon {
+        color: c.$primary;
+    }
+}
+
+.pedal-icon-container {
+    width: mm-to-px(20);
+    height: mm-to-px(20);
+    padding: mm-to-px(4);
+    background: c.$utility_gray_dark;
+    border-radius: mm-to-px(4);
+    margin: mm-to-px(4);
+
+    &:hover {
+        .pedal-icon {
+            color: c.$white_dk;
+        }
+    }
+}
+
+.pedal-icon {
+    display: block;
+
+    width: inherit;
+    height: inherit;
+
+    // :hover {
+    //     color: c.$white_dk;
+    // }
+}
+
+.pedal-icon-bg {
+    width: mm-to-px(20);
+    height: mm-to-px(20);
+
+    background: linear-gradient(to bottom, hsl(212, 67%, 36%) 0%, hsl(207, 69%, 51%) 50%, hsl(208, 73%, 46%) 51%, hsl(206, 70%, 70%) 100%);
+
+    filter: drop-shadow(0 0 4px red);
+}
+
+.ctrls {
+    font-family: typo.$font-stack-pedal;
+    display: inline-grid;
+    grid: auto auto / auto auto auto;
+    row-gap: $ctrl-gap;
+    column-gap: $ctrl-gap;
+    padding: calc($ctrl-gap * 2);
+    //border: $edge-width solid c.$base-light;
+    border:1px solid c.$base_dark_x;
+    border-radius: $pedal-radius;
+    background:c.$base_gradient
+
+
+
+}
+
+.ctrl {
+
+    flex: 0 0 auto;
+    display: inline-flex;
+    flex-direction: column;
+    font-size: 2mm;
+
+    >.outer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: c.$primary;
+        width: $outer-knob-diameter;
+        height: $outer-knob-diameter;
+        border: $edge-width solid c.$utility_gray_dark;
+        // box-shadow: inset 0 0 calc($edge-width * 2) c.$utility_gray_dark;
+        // box-shadow: 0 0 $edge-width c.$base_light, inset 0 0 calc($edge-width * 2) c.$utility_gray_dark;
+
+    }
+
+    >.label {
+        font-family: typo.$font-stack-pedal;
+        font-size: mm-to-px(2.5);
+        letter-spacing: 1px;
+        color: white;
+        display: block;
+        text-align: center;
+        padding: mm-to-px(2);
+        text-transform: uppercase;
+        text-shadow: 0 0 $edge-width c.$utility_gray_dark;
+    }
+
+}
+
+.ctrl-switch {
+    display: flex;
+    align-items: center;
+
+    >.ring {
+        background: c.$primary;
+        width: $switch-ring-diameter;
+        height: $switch-ring-diameter;
+        border-radius: 50%;
+        margin: mm-to-px(3);
+        @include ctrl-edge();
+
+        >.switch {
+            width: 100%;
+            height: 100%;
+
+            >*>*:last-child {
+
+                fill: c.$black;
+            }
+
+            >#nut>*:first-child {
+                fill: c.$metal_gray;
+            }
+
+            >#shaft-outer>*:first-child {
+                fill: c.$metal_gray_dk;
+            }
+
+            >#shaft-inner>*:first-child {
+                fill: c.$metal_gray_dk_x;
+            }
+
+            >#switch-up>*:first-child {
+                fill: url(#switch-gradient);
+            }
+
+            >defs>#switch-gradient {
+                --color-start: #{c.$metal_gray_lt};
+                --color-stop: #{c.$metal_gray_dk_x};
+            }
+
+
+
+            >#switch-down {
+                opacity: 0;
+            }
+        }
+    }
+
+    >.label {
+        background: c.$utility-gray;
+        width: $ctrl-width;
+        @include ctrl-edge();
+        border-radius: $ctrl_label-radius;
+    }
+}
+
+.ctrl-knob {
+
+    background: c.$utility-gray;
+    border-radius: mm-to-px(2);
+    border-top-left-radius: calc(($outer-knob-diameter / 2) + $edge-width * 2);
+    border-top-right-radius: calc(($outer-knob-diameter / 2) + $edge-width * 2);
+    border: $edge-width solid c.$utility_gray_dark;
+    overflow: hidden;
+    //box-shadow: 0 0 $edge-width c.$base_light, inset 0 0 calc($edge-width * 2) c.$utility_gray_dark;
+    @include ctrl-edge();
+
+    >.outer {
+        background: c.$primary;
+        width: $outer-knob-diameter;
+        height: $outer-knob-diameter;
+        border: $edge-width solid c.$utility_gray_dark;
+        //border-width:0 0 1px 1px;
+        border-radius: 50%;
+
+        box-shadow: inset 0 0 calc($edge-width * 2) c.$utility_gray_dark;
+
+        >.knob {
+            flex: 0 0 auto;
+            background: c.$black_lt;
+            flex: 0 0 auto;
+            position: relative;
+
+            border: $edge-width solid c.$black;
+            width: $knob-diameter;
+            height: $knob-diameter;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: top;
+            justify-content: center;
+            transform-origin: center center;
+            transform: rotate(0deg);
+
+
+
+            >.indicator {
+                transform-origin: bottom center;
+                transform: rotate(-150deg);
+
+                width: mm-to-px(1);
+                background: white;
+                height: $indicator-length;
+            }
+        }
+
+    }
+
+
+}
+
+.pedal_empire {
+    .ctrl {
+        &.ctrl-knob {
+            >.outer {
+                background: c.$pedal_empire_primary;
+            }
+        }
+
+        &.ctrl-switch {
+            >.ring {
+                background: c.$pedal_empire_primary;
+            }
+        }
+    }
+}
+
+.pedal_backbreaker {
+    .ctrl {
+        &.ctrl-knob {
+            >.outer {
+                background: c.$pedal_backbreaker_primary;
+            }
+        }
+
+        &.ctrl-switch {
+            >.ring {
+                background: c.$pedal_backbreaker_primary;
+            }
+        }
+    }
+}
+
+.product{
+    background:c.$c_section_base_dk_xxx;
+}

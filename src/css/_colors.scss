@@ -1,0 +1,117 @@
+@use 'sass:color';
+
+$base:hsl(220, 30%, 20%);
+//$base:hsl(220, 0%, 80%);
+//$base:hsl(0, 0%, 50%);
+$base_light:color.adjust($base, $lightness: 25%);
+$base_dark:color.adjust($base, $lightness: -1%);
+$base_dark_x:color.adjust($base, $lightness: -5%);
+
+
+$base_gradient:linear-gradient(to bottom, $base 0%, $base_dark 50%, $base 100%);
+
+$utility_gray:hsl(0, 0%, 20%);
+$utility_gray_light:color.adjust($utility_gray, $lightness: 25%);
+$utility_gray_dark:color.adjust($utility_gray, $lightness: -10%);
+
+$metal_gray:hsl(0, 0%, 50%);
+$metal_gray_lt:color.adjust($metal_gray, $lightness: 25%);
+$metal_gray_dk:color.adjust($metal_gray, $lightness: -10%);
+$metal_gray_dk_x:color.adjust($metal_gray, $lightness: -25%);
+
+
+$black:hsl(0, 0%, 0%);
+$black_lt:hsl(0, 0%, 10%);
+$white:hsl(0, 0%, 100%);
+$white_dk:hsl(0, 0%, 90%);    
+
+$primary:hsl(210, 29%, 92%);
+$primary_light:color.adjust($primary, $lightness: 25%);
+$primary_dark:color.adjust($primary, $lightness: -25%);
+$secondary:hsl(15, 76%, 43%);
+
+
+$c_main_base_contrast:2.5%;
+$c_main_base:hsl(220, 40%, 12%);
+$c_main_base:hsl(220, 5%, 12%);
+$c_main_base:hsl(40, 5%, 12%);
+//$c_main_base:hsl(220, 0%, 80%);
+//$c_main_base:hsl(220, 0%, 50%);
+$c_main_base_lt:color.adjust($c_main_base, $lightness: $c_main_base_contrast);
+$c_main_base_lt_x:color.adjust($c_main_base_lt, $lightness: $c_main_base_contrast);
+$c_main_base_lt_xx:color.adjust($c_main_base_lt_x, $lightness: $c_main_base_contrast);
+$c_main_base_lt_xxx:color.adjust($c_main_base_lt_xx, $lightness: $c_main_base_contrast);
+
+$c_main_base_dk:color.adjust($c_main_base, $lightness: -$c_main_base_contrast);
+$c_main_base_dk_x:color.adjust($c_main_base_dk, $lightness: -$c_main_base_contrast);
+$c_main_base_dk_xx:color.adjust($c_main_base_dk_x, $lightness: -$c_main_base_contrast);
+//@debug #{$c_main_base_dk_xx};
+$c_main_base_dk_xxx:color.adjust($c_main_base_dk_xx, $lightness: -$c_main_base_contrast);
+
+$c_main_muted_contrast:10%;
+$c_main_muted:color.adjust($c_main_base, $saturation: -20%);
+//@debug #{$c_main_muted};
+//$c_main_muted_:hsl(220, 0%, 80%);
+//$c_main_muted_:hsl(220, 0%, 50%);
+$c_main_muted_lt:color.adjust($c_main_muted, $lightness: $c_main_muted_contrast);
+$c_main_muted_lt_x:color.adjust($c_main_muted_lt, $lightness: $c_main_muted_contrast);
+$c_main_muted_lt_xx:color.adjust($c_main_muted_lt_x, $lightness: $c_main_muted_contrast);
+$c_main_muted_lt_xxx:color.adjust($c_main_muted_lt_xx, $lightness: $c_main_muted_contrast);
+
+$c_main_muted_dk:color.adjust($c_main_muted, $lightness: -$c_main_muted_contrast);
+$c_main_muted_dk_x:color.adjust($c_main_muted_dk, $lightness: -$c_main_muted_contrast);
+$c_main_muted_dk_xx:color.adjust($c_main_muted_dk_x, $lightness: -$c_main_muted_contrast);
+//@debug #{$c_main_muted_dk_xx};
+$c_main_muted_dk_xxx:color.adjust($c_main_muted_dk_xx, $lightness: -$c_main_muted_contrast);
+
+$c_gray_base_contrast:2.5%;
+$c_gray_base:hsla(220, 15%, 15%);
+//$c_gray_base_:hsl(220, 0%, 80%);
+//$c_gray_base_:hsl(220, 0%, 50%);
+$c_gray_base_lt:color.adjust($c_gray_base, $lightness: $c_gray_base_contrast);
+$c_gray_base_lt_x:color.adjust($c_gray_base_lt, $lightness: $c_gray_base_contrast);
+$c_gray_base_lt_xx:color.adjust($c_gray_base_lt_x, $lightness: $c_gray_base_contrast);
+$c_gray_base_lt_xxx:color.adjust($c_gray_base_lt_xx, $lightness: $c_gray_base_contrast);
+
+$c_gray_base_dk:color.adjust($c_gray_base, $lightness: -$c_gray_base_contrast);
+$c_gray_base_dk_x:color.adjust($c_gray_base_dk, $lightness: -$c_gray_base_contrast);
+$c_gray_base_dk_xx:color.adjust($c_gray_base_dk_x, $lightness: -$c_gray_base_contrast);
+$c_gray_base_dk_xxx:color.adjust($c_gray_base_dk_xx, $lightness: -$c_gray_base_contrast);
+
+$c_pink_base_contrast:2.5%;
+$c_pink_base_:hsl(220, 40%, 15%);
+//$c_pink_base_:hsl(220, 0%, 80%);
+//$c_pink_base_:hsl(220, 0%, 50%);
+$c_pink_base_lt:color.adjust($c_pink_base_, $lightness: $c_pink_base_contrast);
+$c_pink_base_lt_x:color.adjust($c_pink_base_lt, $lightness: $c_pink_base_contrast);
+$c_pink_base_lt_xx:color.adjust($c_pink_base_lt_x, $lightness: $c_pink_base_contrast);
+$c_pink_base_lt_xxx:color.adjust($c_pink_base_lt_xx, $lightness: $c_pink_base_contrast);
+
+$c_pink_base_dk:color.adjust($c_pink_base_, $lightness: -$c_pink_base_contrast);
+$c_pink_base_dk_x:color.adjust($c_pink_base_dk, $lightness: -$c_pink_base_contrast);
+$c_pink_base_dk_xx:color.adjust($c_pink_base_dk_x, $lightness: -$c_pink_base_contrast);
+$c_pink_base_dk_xxx:color.adjust($c_pink_base_dk_xx, $lightness: -$c_pink_base_contrast);
+
+
+$c_section_base_contrast:5%;
+$c_section_base:hsla(40, 10%, 70%);
+//$c_section_base_:hsl(220, 0%, 80%);
+//$c_section_base_:hsl(220, 0%, 50%);
+$c_section_base_lt:color.adjust($c_section_base, $lightness: $c_section_base_contrast);
+$c_section_base_lt_x:color.adjust($c_section_base_lt, $lightness: $c_section_base_contrast);
+$c_section_base_lt_xx:color.adjust($c_section_base_lt_x, $lightness: $c_section_base_contrast);
+$c_section_base_lt_xxx:color.adjust($c_section_base_lt_xx, $lightness: $c_section_base_contrast);
+
+$c_section_base_dk:color.adjust($c_section_base, $lightness: -$c_section_base_contrast);
+$c_section_base_dk_x:color.adjust($c_section_base_dk, $lightness: -$c_section_base_contrast);
+$c_section_base_dk_xx:color.adjust($c_section_base_dk_x, $lightness: -$c_section_base_contrast);
+$c_section_base_dk_xxx:color.adjust($c_section_base_dk_xx, $lightness: -$c_section_base_contrast);
+
+//Empire Colors
+$pedal_empire_primary:hsl(15, 76%, 43%);
+
+//BackBreaker Colors
+$pedal_backbreaker_primary:hsl(46, 72%, 41%);
+
+
+
